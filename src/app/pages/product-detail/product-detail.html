@@ -1,0 +1,120 @@
+<div class="product-detail-page" *ngIf="product">
+  <div class="breadcrumb">
+    <button (click)="goBack()" class="back-btn">← Quay lại</button>
+  </div>
+
+  <div class="product-container">
+    <div class="product-gallery">
+      <div class="main-image">
+        <img [src]="product.imageUrl" [alt]="product.name" />
+        @if (product.discount > 0) {
+          <span class="discount-badge">-{{ product.discount }}%</span>
+        }
+      </div>
+    </div>
+
+    <div class="product-info-section">
+      <h1 class="product-title">{{ product.name }}</h1>
+      
+      <div class="rating-section">
+        <div class="stars">
+          @for (star of [1,2,3,4,5]; track star) {
+            <span class="star" [class.filled]="star <= product.rating">★</span>
+          }
+        </div>
+        <span class="rating-value">{{ product.rating }}/5</span>
+      </div>
+
+      <div class="price-section">
+        @if (product.discount > 0) {
+          <div class="price-row">
+            <span class="original-price">${{ product.price }}</span>
+            <span class="final-price">${{ getFinalPrice().toFixed(2) }}</span>
+          </div>
+          <span class="save-amount">Tiết kiệm ${{ (product.price - getFinalPrice()).toFixed(2) }}</span>
+        } @else {
+          <span class="final-price">${{ product.price }}</span>
+        }
+      </div>
+
+      <div class="stock-section">
+        <span class="stock-label">Tình trạng:</span>
+        <span class="stock-value" [class.out-of-stock]="product.inStock === 0">
+          @if (product.inStock > 0) {
+            <span class="in-stock-dot">●</span> Còn {{ product.inStock }} sản phẩm
+          } @else {
+            <span class="out-stock-dot">●</span> Hết hàng
+          }
+        </span>
+      </div>
+
+      <div class="description-section">
+        <h3>Mô tả sản phẩm</h3>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="quantity-section">
+        <label>Số lượng:</label>
+        <div class="quantity-control">
+          <button (click)="decreaseQuantity()" [disabled]="quantity <= 1" class="qty-btn">-</button>
+          <span class="qty-display">{{ quantity }}</span>
+          <button (click)="increaseQuantity()" [disabled]="quantity >= product.inStock" class="qty-btn">+</button>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button (click)="addToCart()" [disabled]="product.inStock === 0" class="add-to-cart-btn">
+          <span class="btn-icon">🛒</span>
+          Thêm vào giỏ hàng
+        </button>
+        <button (click)="buyNow()" class="buy-now-btn" [disabled]="product.inStock === 0">
+          Mua ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Specifications -->
+  <div class="specifications-section">
+    <h2>Thông số kỹ thuật</h2>
+    <div class="specs-grid">
+      @for (spec of specifications | keyvalue; track spec.key) {
+        <div class="spec-item">
+          <span class="spec-label">{{ spec.key }}</span>
+          <span class="spec-value">{{ spec.value }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Customer Reviews -->
+  <div class="reviews-section">
+    <h2>Đánh giá từ khách hàng</h2>
+    <div class="reviews-list">
+      @for (review of reviews; track review.name) {
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <div class="avatar">{{ review.name.charAt(0) }}</div>
+              <div class="reviewer-details">
+                <h4>{{ review.name }}</h4>
+                <span class="review-date">{{ review.date }}</span>
+              </div>
+            </div>
+            <div class="review-rating">
+              @for (star of [1,2,3,4,5]; track star) {
+                <span class="star" [class.filled]="star <= review.rating">★</span>
+              }
+            </div>
+          </div>
+          <p class="review-comment">{{ review.comment }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="not-found" *ngIf="!product">
+  <h2>Không tìm thấy sản phẩm</h2>
+  <button (click)="goBack()" class="back-btn">Quay lại trang chủ</button>
+</div>

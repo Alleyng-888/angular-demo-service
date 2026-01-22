@@ -1,0 +1,13 @@
+<section class="products-page">
+    <div class="intro">
+        <p class="eyebrow">Danh mục</p>
+        <h1>Khám phá AlleyS</h1>
+        <p class="subtitle">Chọn ngay thiết bị yêu thích với giá tốt và giao hàng nhanh.</p>
+    </div>
+
+    <div class="product-grid">
+        @for (item of listProducts; track $index) {
+            <app-product-card [product]="item"></app-product-card>
+        }
+    </div>
+</section>

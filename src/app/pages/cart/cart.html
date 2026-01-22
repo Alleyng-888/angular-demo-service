@@ -1,0 +1,93 @@
+<div class="cart-container">
+  @if (cartService.cartItems().length === 0) {
+    <div class="empty-cart">
+      <div class="empty-icon">🛒</div>
+      <h2>Giỏ hàng trống</h2>
+      <p>Hãy thêm sản phẩm để bắt đầu mua sắm!</p>
+      <a routerLink="/home" class="continue-btn">Tiếp tục mua sắm</a>
+    </div>
+  } @else {
+    <div class="cart-content">
+      <div class="cart-items-section">
+        <h1>Giỏ hàng ({{ cartService.getTotalItems() }} sản phẩm)</h1>
+        
+        <div class="cart-items">
+          @for (item of cartService.cartItems(); track item.product.id) {
+            <div class="cart-item">
+              <img [src]="item.product.imageUrl" [alt]="item.product.name" class="item-image" />
+              
+              <div class="item-details">
+                <h3>{{ item.product.name }}</h3>
+                <p class="description">{{ item.product.description }}</p>
+                
+                <div class="price-info">
+                  @if (item.product.discount > 0) {
+                    <span class="original-price">${{ item.product.price }}</span>
+                    <span class="discount-badge">-{{ item.product.discount }}%</span>
+                  }
+                  <span class="final-price">${{ getFinalPrice(item.product.price, item.product.discount) }}</span>
+                </div>
+              </div>
+              
+              <div class="quantity-section">
+                <label>Số lượng:</label>
+                <div class="quantity-control">
+                  <button 
+                    class="qty-btn" 
+                    (click)="decreaseQuantity(item.product.id, item.quantity)"
+                    [disabled]="item.quantity <= 1">−</button>
+                  <span class="qty-display">{{ item.quantity }}</span>
+                  <button 
+                    class="qty-btn" 
+                    (click)="increaseQuantity(item.product.id, item.quantity)">+</button>
+                </div>
+                <span class="stock-info">Stock: {{ item.product.inStock }}</span>
+              </div>
+              
+              <div class="item-total-section">
+                <label>Tổng:</label>
+                <span class="total-price">${{ getItemTotal(item.product.price, item.product.discount, item.quantity) }}</span>
+              </div>
+              
+              <button 
+                class="remove-btn" 
+                (click)="removeItem(item.product.id)" 
+                title="Xoá sản phẩm">🗑️</button>
+            </div>
+          }
+        </div>
+      </div>
+      
+      <div class="cart-summary">
+        <div class="summary-card">
+          <h2>Tóm tắt đơn hàng</h2>
+          
+          <div class="summary-row">
+            <span>Tạm tính:</span>
+            <span>${{ cartService.getTotalPrice().toFixed(2) }}</span>
+          </div>
+          
+          <div class="summary-row">
+            <span>Phí vận chuyển:</span>
+            <span class="free">Miễn phí</span>
+          </div>
+          
+          <div class="summary-row tax">
+            <span>Thuế (10%):</span>
+            <span>${{ (cartService.getTotalPrice() * 0.1).toFixed(2) }}</span>
+          </div>
+          
+          <div class="divider"></div>
+          
+          <div class="summary-row total">
+            <span>Tổng cộng:</span>
+            <span>${{ (cartService.getTotalPrice() * 1.1).toFixed(2) }}</span>
+          </div>
+          
+          <button class="checkout-btn">Thanh toán</button>
+          <a routerLink="/home" class="continue-shop-btn">Tiếp tục mua sắm</a>
+        </div>
+      </div>
+    </div>
+  }
+</div>

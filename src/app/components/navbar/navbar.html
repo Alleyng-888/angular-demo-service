@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="brand">
+      <span class="brand-name">AlleyS</span>
+    </div>
+    
+    <div class="nav-links">
+      <a routerLink="/home" routerLinkActive="active" class="nav-link">Home</a>
+      <a routerLink="/cart" routerLinkActive="active" class="nav-link cart-link">
+        Giỏ hàng
+        @if (cartService.getTotalItems() > 0) {
+          <span class="cart-badge">{{ cartService.getTotalItems() }}</span>
+        }
+      </a>
+    </div>
+  </div>
+</nav>

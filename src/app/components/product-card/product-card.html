@@ -1,0 +1,46 @@
+<div class="product-card">
+  <div class="product-image" [routerLink]="['/product', product.id]" style="cursor: pointer;">
+    <img [src]="product.imageUrl" [alt]="product.name" />
+    @if (product.discount > 0) {
+      <span class="discount-badge">-{{ product.discount }}%</span>
+    }
+  </div>
+  
+  <div class="product-info">
+    <h3 class="product-name">{{ product.name }}</h3>
+    <p class="product-description">{{ product.description }}</p>
+    
+    <div class="rating">
+      @for (star of [1,2,3,4,5]; track star) {
+        <span class="star" [class.filled]="star <= product.rating">★</span>
+      }
+      <span class="rating-number">({{ product.rating }})</span>
+    </div>
+    
+    <div class="price-section">
+      @if (product.discount > 0) {
+        <span class="original-price">${{ product.price }}</span>
+        <span class="final-price">${{ getFinalPrice() }}</span>
+      } @else {
+        <span class="final-price">${{ product.price }}</span>
+      }
+    </div>
+    
+    <div class="card-footer">
+      <span class="stock-status" [class.out-of-stock]="product.inStock === 0">
+        @if (product.inStock > 0) {
+          In Stock: {{ product.inStock }}
+        } @else {
+          Out of Stock
+        }
+      </span>
+      
+      <button (click)="addToCart()" 
+        class="add-to-cart-btn"
+        [disabled]="product.inStock === 0">
+        <span class="btn-icon">🛒</span>
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
